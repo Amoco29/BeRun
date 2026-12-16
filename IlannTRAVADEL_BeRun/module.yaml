@@ -1,0 +1,19 @@
+product: jvm/app
+
+dependencies:
+  - $compose.desktop.currentOs
+  - $compose.material3
+  - $kotlin.serialization.json
+  - org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0   # thread principal utilisé par la carte
+  - org.maplibre.compose:maplibre-compose:0.21.0
+  # Un moteur de rendu natif par système : seul celui de la machine est utilisé
+  - org.maplibre.compose:maplibre-compose-runtime-vulkan-windows-x64:0.21.0: runtime-only
+  - org.maplibre.compose:maplibre-compose-runtime-vulkan-linux-x64:0.21.0: runtime-only
+
+settings:
+  compose: enabled
+  kotlin:
+    serialization: enabled
+  jvm:
+    jdk:
+      version: 25
